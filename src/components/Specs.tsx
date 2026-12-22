@@ -3,20 +3,12 @@
 import { useRef } from "react";
 import { gsap, SplitText, ScrollTrigger, useGSAP, prefersReducedMotion } from "@/lib/gsap";
 import { BRAND } from "./watch/parts";
+import { MODELS } from "@/lib/models";
 
-const SPECS: [string, string][] = [
-  ["Calibre", "VM-01, automatic, skeletonised"],
-  ["Frequency", "28,800 vph (4 Hz)"],
-  ["Power reserve", "42 hours"],
-  ["Case", "41 mm stainless steel, PVD coated"],
-  ["Thickness", "11.8 mm"],
-  ["Crystal", "Sapphire, anti-reflective both sides"],
-  ["Water resistance", "5 ATM / 50 m"],
-  ["Strap", "Italian leather, quick-release spring bars"],
-];
-
-export function Specs() {
+export function Specs({ index }: { index: number }) {
   const root = useRef<HTMLElement>(null);
+  const model = MODELS[index];
+  const shown = useRef(index);
 
   useGSAP(
     () => {
@@ -45,19 +37,33 @@ export function Specs() {
     { scope: root }
   );
 
+  // The model changed: the values roll over (only once the rows have scrolled in)
+  useGSAP(
+    () => {
+      if (shown.current === index) return; // first mount (and StrictMode re-runs)
+      shown.current = index;
+      if (prefersReducedMotion()) return;
+      gsap.from(".spec-row dd, .specs-model", { yPercent: 60, autoAlpha: 0, stagger: 0.04, duration: 0.6, ease: "power3.out" });
+    },
+    { scope: root, dependencies: [index] }
+  );
+
   return (
     <section className="specs-wrap" ref={root}>
       <div className="specs" id="specs">
         <div className="specs-head">
           <span className="eyebrow">Specifications</span>
           <h2>The details.</h2>
+          <p className="specs-model" key={model.id}>
+            {model.variant.startsWith(model.name) ? model.variant : `${model.name} ${model.variant}`} · {model.code}
+          </p>
         </div>
         <dl className="spec-list">
-          {SPECS.map(([k, v]) => (
-            <div className="spec-row" key={k}>
+          {model.specs.map(([k, v], i) => (
+            <div className="spec-row" key={i}>
               <span className="spec-rule" />
               <dt>{k}</dt>
-              <dd>{v}</dd>
+              <dd key={model.id + k}>{v}</dd>
             </div>
           ))}
         </dl>

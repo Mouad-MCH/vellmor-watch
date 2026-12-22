@@ -57,8 +57,8 @@ export function Collection({ index, onSelect }: Props) {
     <section className="collection" id="collection" ref={root}>
       <div className="collection-head">
         <span className="eyebrow">Collection</span>
-        <h2>Four dials. One calibre.</h2>
-        <p>Pick a finish to see it on the page. Every model shares the same open-worked VM-01 movement.</p>
+        <h2>Seven watches. One obsession.</h2>
+        <p>Pick a model to see it open up at the top of the page: four Ossature chronographs, a Classique dress watch and two Lunaire.</p>
       </div>
 
       <div className="cards">
@@ -79,7 +79,7 @@ export function Collection({ index, onSelect }: Props) {
               <div>
                 <p className="card-code">{m.code}</p>
                 <h3>{m.variant}</h3>
-                <p className="card-meta">{m.pieces} pieces · 41 mm</p>
+                <p className="card-meta">{m.pieces} pieces · {m.size}</p>
               </div>
               <div className="card-buy">
                 <span>{formatPrice(m.price)}</span>
