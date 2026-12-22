@@ -2,9 +2,7 @@
 
 import { CSSProperties, useRef } from "react";
 import { gsap, ScrollTrigger, useGSAP, prefersReducedMotion } from "@/lib/gsap";
-import { startMechanism } from "@/lib/mechanism";
 import { formatPrice, MODELS } from "@/lib/models";
-import { Watch } from "./watch/Watch";
 
 type Props = { index: number; onSelect: (i: number) => void };
 
@@ -13,7 +11,6 @@ export function Collection({ index, onSelect }: Props) {
 
   const { contextSafe } = useGSAP(
     () => {
-      gsap.utils.toArray<HTMLElement>(".card-watch", root.current).forEach((w) => startMechanism(w));
       if (prefersReducedMotion()) return;
 
       gsap.from(".collection-head > *", {
@@ -75,7 +72,8 @@ export function Collection({ index, onSelect }: Props) {
           >
             <div className="card-shine" aria-hidden />
             <div className="card-watch">
-              <Watch straps={false} className="watch-svg" />
+              {/* eslint-disable-next-line @next/next/no-img-element -- local photo, sized by CSS */}
+              <img className="card-photo" src={`/watch/photos/${m.id}.webp`} alt={`${m.name} ${m.variant}`} loading="lazy" />
             </div>
             <div className="card-info">
               <div>

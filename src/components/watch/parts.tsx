@@ -6,6 +6,10 @@
 import { circlePath, deg, gearPath, knurlPath, sectorPath } from "@/lib/geometry";
 
 export const BRAND = "VELLMOR";
+
+/** Round to 2 decimals: Math.cos/sin can differ in the last digit between Node and the browser,
+ *  which breaks hydration when raw floats end up in SVG attributes. */
+const rd = (n: number) => Math.round(n * 100) / 100;
 export const CASE_R = 176;
 
 type P = { p: string };
@@ -153,14 +157,14 @@ export function Dial({ p }: P) {
       {/* sunburst */}
       <g stroke="#fff" strokeWidth="1">
         {rays.map((a, i) => (
-          <line key={i} x1={Math.cos(a) * 74} y1={Math.sin(a) * 74} x2={Math.cos(a) * 147} y2={Math.sin(a) * 147} strokeOpacity={i % 2 ? 0.035 : 0.07} />
+          <line key={i} x1={rd(Math.cos(a) * 74)} y1={rd(Math.sin(a) * 74)} x2={rd(Math.cos(a) * 147)} y2={rd(Math.sin(a) * 147)} strokeOpacity={i % 2 ? 0.035 : 0.07} />
         ))}
       </g>
       {/* minute track */}
       <g stroke="#fff" strokeOpacity="0.45">
         {Array.from({ length: 60 }, (_, i) => {
           const a = deg(i * 6);
-          return <line key={i} x1={Math.cos(a) * 140} y1={Math.sin(a) * 140} x2={Math.cos(a) * 146} y2={Math.sin(a) * 146} strokeWidth={i % 5 ? 0.8 : 1.6} />;
+          return <line key={i} x1={rd(Math.cos(a) * 140)} y1={rd(Math.sin(a) * 140)} x2={rd(Math.cos(a) * 146)} y2={rd(Math.sin(a) * 146)} strokeWidth={i % 5 ? 0.8 : 1.6} />;
         })}
       </g>
       {/* applied indexes */}
@@ -292,7 +296,7 @@ export function Balance({ p }: P) {
       ))}
       {Array.from({ length: 8 }, (_, i) => {
         const a = deg(i * 45);
-        return <circle key={i} cx={Math.cos(a) * 38} cy={Math.sin(a) * 38} r="2.4" fill={`url(#${p}-steel)`} />;
+        return <circle key={i} cx={rd(Math.cos(a) * 38)} cy={rd(Math.sin(a) * 38)} r="2.4" fill={`url(#${p}-steel)`} />;
       })}
       <path d={spiral} fill="none" stroke="#d6d9de" strokeWidth="0.9" opacity="0.9" />
       <Jewel x={0} y={0} r={3} />
@@ -341,7 +345,7 @@ export function Caseback({ p }: P) {
       <path id={ringId} d="M-146,0 A146,146 0 1,1 146,0 A146,146 0 1,1 -146,0" fill="none" />
       <text fontSize="10" letterSpacing="3.2" fill="#3e4148" style={{ fontFamily: "var(--font-sans)" }}>
         <textPath href={`#${ringId}`}>
-          {BRAND} · STAINLESS STEEL · SAPPHIRE CRYSTAL · WATER RESISTANT 5 ATM · No. 041/088 ·
+          {BRAND} Ã‚Â· STAINLESS STEEL Ã‚Â· SAPPHIRE CRYSTAL Ã‚Â· WATER RESISTANT 5 ATM Ã‚Â· No. 041/088 Ã‚Â·
         </textPath>
       </text>
       <circle r="116" fill="#16181d" />

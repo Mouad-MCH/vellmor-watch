@@ -39,3 +39,12 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# not needed by the site
+# Blender script + raw Higgsfield videos (16 MB)
+/blender/
+# old exploded-view frames (the Anatomy section was removed)
+/public/anatomy/
+# old Blender stills (the cards now use public/watch/photos/)
+/public/watch/*.webp
+/public/watch/stills.json

@@ -33,17 +33,18 @@ export function Nav() {
       <a href="#top" className="logo">
         {BRAND}
       </a>
-      <ul className="nav-links">
-        <li><a href="#anatomy">Anatomy</a></li>
-        <li><a href="#craft">Craft</a></li>
-        <li><a href="#collection">Collection</a></li>
-        <li><a href="#specs">Specifications</a></li>
-      </ul>
       <div className="nav-actions">
-        <span className="chip">EUR</span>
-        <span className="chip">ENG</span>
+        <ul className="nav-links">
+          <li><a href="#top">Anatomy</a></li>
+          <li><a href="#craft">Craft</a></li>
+          <li><a href="#collection">Collection</a></li>
+          <li><a href="#specs">Specs</a></li>
+        </ul>
         <button className="icon-btn" aria-label="Bag">
-          ◎<span className="badge">0</span>
+          <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden>
+            <path d="M6 8h12l-1 12H7L6 8Zm3 0V6a3 3 0 0 1 6 0v2" fill="none" stroke="currentColor" strokeWidth="1.4" />
+          </svg>
+          <span className="badge">0</span>
         </button>
       </div>
     </nav>

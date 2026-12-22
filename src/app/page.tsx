@@ -5,7 +5,6 @@ import { gsap, useGSAP, prefersReducedMotion } from "@/lib/gsap";
 import { MODELS } from "@/lib/models";
 import { Nav } from "@/components/Nav";
 import { Hero } from "@/components/Hero";
-import { Anatomy } from "@/components/Anatomy";
 import { Craft } from "@/components/Craft";
 import { Collection } from "@/components/Collection";
 import { Specs } from "@/components/Specs";
@@ -30,7 +29,6 @@ export default function Home() {
     <main>
       <Nav />
       <Hero index={index} onSelect={setIndex} />
-      <Anatomy />
       <Craft />
       <Collection index={index} onSelect={setIndex} />
       <Specs />

@@ -1,11 +1,12 @@
 import type { Metadata } from "next";
-import { Cormorant_Garamond, Manrope } from "next/font/google";
+import { Michroma, Manrope } from "next/font/google";
 import "./globals.css";
 
-const serif = Cormorant_Garamond({
-  variable: "--font-serif",
+// Wide geometric display face for titles, numbers and labels
+const display = Michroma({
+  variable: "--font-display",
   subsets: ["latin"],
-  weight: ["400", "500", "600"],
+  weight: "400",
 });
 
 const sans = Manrope({
@@ -14,13 +15,13 @@ const sans = Manrope({
 });
 
 export const metadata: Metadata = {
-  title: "Vellmor · Ossature skeleton automatic",
+  title: "Vellmor · Ossature skeleton chronograph",
   description: "A fictional luxury watch site built with Next.js and GSAP: scroll to take the watch apart.",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" className={`${serif.variable} ${sans.variable}`}>
+    <html lang="en" className={`${display.variable} ${sans.variable}`}>
       <body>{children}</body>
     </html>
   );
