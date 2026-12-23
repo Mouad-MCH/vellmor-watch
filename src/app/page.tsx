@@ -8,6 +8,7 @@ import { Hero } from "@/components/Hero";
 import { Craft } from "@/components/Craft";
 import { Collection } from "@/components/Collection";
 import { Specs } from "@/components/Specs";
+import { Loader } from "@/components/Loader";
 
 export default function Home() {
   const [index, setIndex] = useState(0);
@@ -27,11 +28,12 @@ export default function Home() {
 
   return (
     <main>
+      <Loader />
       <Nav />
       <Hero index={index} onSelect={setIndex} />
       <Craft />
       <Collection index={index} onSelect={setIndex} />
-      <Specs />
+      <Specs index={index} />
     </main>
   );
 }
